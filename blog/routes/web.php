@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\pageController;
+use App\Http\Controllers\ArticleController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,3 +18,5 @@ Route::get('/a-propos',[pageController::class,'about'])->name('about');
 Route::get('/articles',[pageController::class,'articles'])->name('articles.index');
 Route::get('/articles{slug}',[pageController::class,'show'])->name('articles.show');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
+Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
