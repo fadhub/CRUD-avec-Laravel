@@ -20,3 +20,5 @@ Route::get('/articles{slug}',[pageController::class,'show'])->name('articles.sho
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
 Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
+Route::get('/', fn() => redirect()->route('articles.index'));
+Route::resource('articles', ArticleController::class)->except(['show']);
