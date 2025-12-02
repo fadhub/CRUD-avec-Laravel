@@ -20,13 +20,13 @@
       </tr>
     </thead>
     <tbody>
-      @forelse ($articles as $a)
+      @forelse ($articles as $article)
         <tr>
-          <td>{{ $a->title }}</td>
-          <td>{{ $a->slug }}</td>
+          <td>{{ $article['title'] }}</td>
+          <td>{{ $article['slug'] }}</td>
           <td style="text-align:center;">
-            <a href="{{ route('articles.edit', $a) }}">✏️</a>
-            <form action="{{ route('articles.destroy', $a) }}" method="POST" style="display:inline;">
+            <a href="{{ route('articles.edit', $article['id']) }}">✏️</a>
+            <form action="{{ route('articles.destroy', $article['id']) }}" method="POST" style="display:inline;">
               @csrf @method('DELETE')
               <button type="submit" onclick="return confirm('Supprimer ?')">🗑️</button>
             </form>

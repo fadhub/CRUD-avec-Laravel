@@ -24,9 +24,20 @@ class PageController extends Controller
 
     public function articles(): View
     {
+        $perPage = 10;
+        $currentPage = request()->get('page', 1);
+        $items = collect($this->ARTICLES);
+        $paginator = new \Illuminate\Pagination\LengthAwarePaginator(
+            $items->forPage($currentPage, $perPage),
+            $items->count(),
+            $perPage,
+            $currentPage,
+            ['path' => request()->url(), 'query' => request()->query()]
+        );
+        
         return view('articles.index', [
             'title'    => 'Articles (sans base de données)',
-            'articles' => $this->ARTICLES,
+            'articles' => $paginator,
         ]);
     }
 
