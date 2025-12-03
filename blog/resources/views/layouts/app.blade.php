@@ -43,11 +43,31 @@
                             <a href="{{ route('home') }}" class="px-3 py-2 text-sm font-medium transition-colors duration-200 {{ request()->routeIs('home') ? 'text-primary-600 border-b-2 border-primary-500' : 'text-secondary-600 hover:text-primary-600' }}">
                                 Accueil
                             </a>
-                            @auth
-                            <a href="{{ route('articles.index') }}" class="px-3 py-2 text-sm font-medium transition-colors duration-200 {{ request()->routeIs('articles.*') ? 'text-primary-600 border-b-2 border-primary-500' : 'text-secondary-600 hover:text-primary-600' }}">
-                                Articles
-                            </a>
-                            @endauth
+@auth
+    <div class="flex items-center space-x-4">
+        <a href="{{ route('admin.dashboard') }}"
+           class="text-sm font-medium text-gray-700 hover:text-gray-900">
+            Admin
+        </a>
+
+        <div class="flex items-center space-x-3">
+            <span class="text-sm text-gray-700">
+                Bonjour, {{ Auth::user()->name }}
+            </span>
+
+            @if (Auth::user()->is_admin)
+                <span class="inline-flex items-center rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+                    Admin
+                </span>
+            @else
+                <span class="inline-flex items-center rounded-full bg-sky-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+                    Auteur
+                </span>
+            @endif
+        </div>
+    </div>
+@endauth
+
                             
                             <!-- Right Side Of Navbar -->
                             <div class="flex items-center space-x-4">

@@ -36,8 +36,7 @@ Route::get('/profile', [\App\Http\Controllers\HomeController::class, 'index'])->
 Route::middleware('auth')->group(function () {
     Route::get('/admin', function () {
         return view('admin.dashboard');
-    });
-
+    })->name('admin.dashboard');
 });
 // Home route (after login)
 Route::get('/home', [HomeController::class, 'index'])->name('home');
