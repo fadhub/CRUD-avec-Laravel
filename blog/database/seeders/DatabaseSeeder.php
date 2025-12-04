@@ -16,10 +16,16 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Vérifier si l'utilisateur existe déjà avant de le créer
+        User::updateOrCreate(
+            ['email' => 'test@example.com'],
+            [
+                'name' => 'Test User',
+                'password' => bcrypt('password'), // Assurez-vous d'avoir un mot de passe
+                'email_verified_at' => now(),
+            ]
+        );
+        
         $this->call(ArticleSeeder::class);
     }
 

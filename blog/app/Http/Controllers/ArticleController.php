@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use App\Http\Requests\StoreArticleRequest;
 use App\Http\Requests\UpdateArticleRequest;
+use Illuminate\Support\Facades\Gate;
 
 class ArticleController extends Controller
 {
@@ -24,6 +25,13 @@ class ArticleController extends Controller
 
     public function store(StoreArticleRequest $request): RedirectResponse
     {
+
+        if (! Gate::allows('create-article')){
+            abort(403);
+        }
+
+
+        // Validate and create the article
         $data = $request->validated();
         $data['slug'] ??= Str::slug($data['title']);
         Article::create($data);
@@ -49,6 +57,12 @@ class ArticleController extends Controller
 
     public function destroy(Article $article): RedirectResponse
     {
+
+        if (! Gate::alows('delete-article', $article)){
+            abort(403);
+        }
+
+        // Delete the article
         $article->delete();
         return redirect()->route('articles.index')
             ->with('status', '🗑️ Article supprimé.');
