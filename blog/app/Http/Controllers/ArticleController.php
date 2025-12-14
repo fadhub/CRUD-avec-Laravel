@@ -71,14 +71,10 @@ class ArticleController extends Controller
 
     public function destroy(Article $article): RedirectResponse
     {
-        // Vérifier si l'utilisateur est l'auteur ou un administrateur
-        if (!auth()->check() || (auth()->user()->id !== $article->user_id && !auth()->user()->is_admin)) {
-            abort(403, 'Accès non autorisé');
-        }
+         $this->authorize('delete', $article);
 
-        // Supprimer l'article
-        $article->delete();
-        return redirect()->route('articles.index')
-            ->with('status', '🗑️ Article supprimé.');
+    $article->delete();
+
+    return redirect()->back()->with('status', 'Article supprimé avec succès.');
     }
 }

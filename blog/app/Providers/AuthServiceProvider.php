@@ -5,7 +5,7 @@ namespace App\Providers;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 use App\Models\Article;
-
+use App\Models\Articlepolicy;
 class AuthServiceProvider extends ServiceProvider
 {
     /**
@@ -14,7 +14,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        // 'App\Models\Model' => 'App\Policies\ModelPolicy',
+        Article::class => Articlepolicy::class,
     ];
 
     /**
@@ -22,19 +22,20 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+         $this->registerPolicies();
         Gate::define('create-article', function ($user) {
             // Tout utilisateur authentifié peut créer un article
             return true;
         });
 
-        Gate::define('delete-article', function ($user, $article) {
+        //Gate::define('delete-article', function ($user, $article) {
             // Admin peut tout supprimer
-            if ($user->is_admin) {
-                return true;
-            }
+           // if ($user->is_admin) {
+              //  return true;
+            //}
 
             // Auteur → peut supprimer seulement ses propres articles
-            return $article->user_id === $user->id;
-        });
+            //return $article->user_id === $user->id;
+       // });
     }
 }

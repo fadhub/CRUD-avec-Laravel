@@ -32,8 +32,8 @@
         <td class="px-4 py-2">{{ $article->slug }}</td>
         <td class="px-4 py-2">
           @if(auth()->check())
-            <!-- Bouton Modifier - visible uniquement pour l'auteur -->
-            @if(auth()->user()->id === $article->user_id)
+            <!-- Bouton Modifier -->
+            @can('update', $article)
               <a href="{{ route('articles.edit', $article) }}" 
                  class="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-700 rounded-md hover:bg-blue-200 mr-2">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -41,27 +41,23 @@
                 </svg>
                 Modifier
               </a>
-            @endif
+            @endcan
 
-            <!-- Bouton Supprimer - visible pour l'admin ou l'auteur de l'article -->
-            @if(auth()->user()->is_admin || auth()->user()->id === $article->user_id)
+            <!-- Bouton Supprimer -->
+            @can('delete', $article)
               <form action="{{ route('articles.destroy', $article) }}" 
                     method="POST" class="inline"
                     onsubmit="return confirm('Confirmer la suppression ?')">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="inline-flex items-center px-3 py-1 bg-red-100 text-red-700 rounded-md hover:bg-red-200">
-                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <button type="submit" style="padding:.5rem 1rem;background:#dc2626;color:#fff;border:none;border-radius:.375rem;cursor:pointer;font-weight:bold;font-size:.875rem;display:inline-flex;align-items:center;gap:.25rem;" onmouseover="this.style.background='#b91c1c'" onmouseout="this.style.background='#dc2626'">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                   </svg>
                   Supprimer
                 </button>
               </form>
-            @else
-              <span class="text-sm text-gray-500">
-                Vous ne pouvez pas modifier ou supprimer cet article.
-              </span>
-            @endif
+            @endcan
           @endif
         </td>
     </tr>
