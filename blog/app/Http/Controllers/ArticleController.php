@@ -14,8 +14,19 @@ class ArticleController extends Controller
 {
     public function index(): View
     {
-        $articles = Article::latest('id')->paginate(5);
+        $articles = Article::with('user')  // Chargez les relations si nécessaire
+                      ->latest('id')
+                      ->paginate(5);
+    
         return view('articles.index', compact('articles'));
+    }
+    
+    /**
+     * Display the specified article.
+     */
+    public function show(Article $article): View
+    {
+        return view('articles.show', compact('article'));
     }
 
     public function create(): View
@@ -25,16 +36,14 @@ class ArticleController extends Controller
 
     public function store(StoreArticleRequest $request): RedirectResponse
     {
+        $user = auth()->user();
 
-        if (! Gate::allows('create-article')){
-            abort(403);
-        }
-
-
-        // Validate and create the article
+        // Créer l'article avec l'ID de l'utilisateur connecté
         $data = $request->validated();
-        $data['slug'] ??= Str::slug($data['title']);
-        Article::create($data);
+        $data['slug'] = Str::slug($data['title']);
+        $data['user_id'] = $user->id;
+        
+        $article = Article::create($data);
 
         return redirect()->route('articles.index')
             ->with('status', '✅ Article créé avec succès.');
@@ -47,6 +56,11 @@ class ArticleController extends Controller
 
     public function update(UpdateArticleRequest $request, Article $article): RedirectResponse
     {
+        // Vérifier si l'utilisateur est l'auteur ou un administrateur
+        if (!auth()->check() || (auth()->user()->id !== $article->user_id && !auth()->user()->is_admin)) {
+            abort(403, 'Accès non autorisé');
+        }
+
         $data = $request->validated();
         $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
         $article->update($data);
@@ -57,12 +71,12 @@ class ArticleController extends Controller
 
     public function destroy(Article $article): RedirectResponse
     {
-
-        if (! Gate::alows('delete-article', $article)){
-            abort(403);
+        // Vérifier si l'utilisateur est l'auteur ou un administrateur
+        if (!auth()->check() || (auth()->user()->id !== $article->user_id && !auth()->user()->is_admin)) {
+            abort(403, 'Accès non autorisé');
         }
 
-        // Delete the article
+        // Supprimer l'article
         $article->delete();
         return redirect()->route('articles.index')
             ->with('status', '🗑️ Article supprimé.');

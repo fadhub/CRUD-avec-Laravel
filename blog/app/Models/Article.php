@@ -10,14 +10,17 @@ class Article extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title', 'slug', 'excerpt', 'views', 'published',
+        'title', 'content', 'slug','user_id', 'excerpt', 'views', 'published',
     ];
 
     protected $casts = [
         'views'     => 'integer',
         'published' => 'boolean',
     ];
-
+     public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
     public function getRouteKeyName(): string
     {
         return 'slug';

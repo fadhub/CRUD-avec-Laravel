@@ -22,15 +22,19 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $this->registerPolicies();
-
-        // Définition des gates d'autorisation
         Gate::define('create-article', function ($user) {
-            return $user->is_admin === false;
+            // Tout utilisateur authentifié peut créer un article
+            return true;
         });
 
-        Gate::define('edit-article', function ($user, $article) {
-            return $user->id === $article->user_id;
+        Gate::define('delete-article', function ($user, $article) {
+            // Admin peut tout supprimer
+            if ($user->is_admin) {
+                return true;
+            }
+
+            // Auteur → peut supprimer seulement ses propres articles
+            return $article->user_id === $user->id;
         });
     }
 }

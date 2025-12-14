@@ -41,4 +41,29 @@ class User extends Authenticatable
         'password' => 'hashed',
         'is_admin' => 'boolean',
     ];
+
+    /**
+     * Get the articles for the user.
+     */
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
+
+    /**
+     * Check if the user is an admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->is_admin === true;
+    }
+
+    /**
+     * Check if the user can create articles.
+     */
+    public function canCreateArticle(): bool
+    {
+        // Tous les utilisateurs authentifiés peuvent créer des articles
+        return true;
+    }
 }
